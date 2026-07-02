@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confere Aí - Aquecimento Global</title>
+  <style>
+    /* --- Reset e Variáveis de Cores --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --cor-fundo: #f4f7f9;
+      --cor-texto-escuro: #232b38;
+      --topo-gradiente: linear-gradient(135deg, #111e38 0%, #1e3c72 100%);
+      --gradiente-verde: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);
+      --gradiente-vermelho: linear-gradient(135deg, #d31027 0%, #ea384d 100%);
+    }
+
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto-escuro);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- Header Premium --- */
+    header {
+      background: var(--topo-gradiente);
+      color: white;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      padding: 0.5rem 1.5rem;
+      border-radius: 30px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav a:hover {
+      background-color: white;
+      color: #111e38;
+      border-color: white;
+      box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+    }
+
+    /* --- Layout Principal --- */
+    main {
+      flex: 1;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 3.5rem;
+      color: var(--cor-texto-escuro);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    /* --- Grid Otimizado --- */
+    .container-cartoes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 3rem;
+      justify-items: center;
+      width: 100%;
+    }
+
+    /* --- Nova Engenharia do Cartão (Efeito Premium) --- */
+    .cartao {
+      background-color: transparent;
+      width: 300px;
+      height: 430px;
+      perspective: 2000px; /* Aprofunda o efeito de rotação */
+    }
+
+    .cartao-interno {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(35, 43, 56, 0.06);
+    }
+
+    /* Interação Cinemática */
+    .cartao:hover .cartao-interno {
+      transform: rotateY(180deg) scale(1.03); /* Vira e aproxima levemente */
+    }
+
+    /* Destaque luminoso nas bordas ao focar */
+    .cartao.correto:hover .cartao-interno {
+      box-shadow: 0 15px 35px rgba(11, 163, 96, 0.25);
+    }
+
+    .cartao.errado:hover .cartao-interno {
+      box-shadow: 0 15px 35px rgba(211, 16, 39, 0.25);
+    }
+
+    .cartao-frente, .cartao-verso {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    /* Design da Frente Clean */
+    .cartao-frente {
+      background-color: #ffffff;
+      color: #2c3e50;
+    }
+
+    /* Design do Verso Vibrante */
+    .cartao-verso {
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .cartao.correto .cartao-verso {
+      background: var(--gradiente-verde);
+    }
+
+    .cartao.errado .cartao-verso {
+      background: var(--gradiente-vermelho);
+    }
+
+    /* --- Elementos Visuais Internos --- */
+    .cartao-imagem {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .cartao p {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: inherit;
+    }
+
+    .cartao-verso p {
+      font-size: 1.05rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    /* Tag Estilo Vidro Macio (Glassmorphism) */
+    .status-tag {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.6rem 2rem;
+      border-radius: 40px;
+      width: fit-content;
+      letter-spacing: 1.5px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* --- Rodapé --- */
+    footer {
+      background-color: #111e38;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 1.8rem;
+      margin-top: 5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header> 
+    <h1>Confere Aí</h1> 
+    <nav> 
+      <a href="#">Início</a> 
+    </nav> 
+  </header> 
+
+  <main> 
+    <h2>Passe o mouse nas cartas para checar as afirmações</h2> 
+    
+    <section class="container-cartoes"> 
+
+      <article class="cartao errado"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=500" alt="Gelo derretendo" class="cartao-imagem"> 
+            <p>O efeito estufa é um fenômeno 100% criado pelos humanos e sempre foi ruim.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Falso</div>
+            <p>O efeito estufa é natural e crucial para manter o planeta aquecido. O perigo atual é a sua intensificação acelerada pela poluição.</p> 
+            <div></div> 
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao correto"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=500" alt="Energia eólica" class="cartao-imagem"> 
+            <p>Fontes de energia como solar e eólica ajudam a combater o aquecimento global.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Verdadeiro</div>
+            <p>Elas são limpas e renováveis. Substituem os combustíveis fósseis e evitam a emissão de gases retentores de calor.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao errado"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500" alt="Planeta Terra" class="cartao-imagem"> 
+            <p>O aquecimento global só afeta a temperatura, deixando os dias mais quentes.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Falso</div>
+            <p>Ele altera os regimes de chuva, causando tempestades descontroladas, secas severas, quebras de safras e extinções em massa.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao correto"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500" alt="Floresta" class="cartao-imagem"> 
+            <p>Plantar árvores e proteger florestas ajuda a reduzir os gases do aquecimento global.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Verdadeiro</div>
+            <p>As florestas absorvem e armazenam toneladas de gás carbônico ($CO_2$) da atmosfera através da fotossíntese.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao errado"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=500" alt="Reciclagem" class="cartao-imagem"> 
+            <p>A reciclagem de resíduos não tem nenhuma relação com o aquecimento global.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Falso</div>
+            <p>Reciclar reduz drasticamente a queima de energia na fabricação industrial e diminui o lixo que gera gases nocivos nos aterros.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao correto"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?w=500" alt="Geleira" class="cartao-imagem"> 
+            <p>O derretimento das geleiras continentais faz o nível do mar subir globalmente.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Verdadeiro</div>
+            <p>O derretimento de massas de gelo que estão sobre a terra joga um imenso volume de água extra nos oceanos.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao errado"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=500" alt="Céu poluído" class="cartao-imagem"> 
+            <p>O buraco na camada de ozônio é a principal causa do aquecimento global.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Falso</div>
+            <p>A camada de ozônio filtra raios UV. O aquecimento global ocorre na atmosfera baixa devido a gases aprisionando radiação infravermelha.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao correto"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500" alt="Comida jogada fora" class="cartao-imagem"> 
+            <p>Evitar o desperdício de alimentos contribui para o combate às mudanças climáticas.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Verdadeiro</div>
+            <p>Alimentos orgânicos apodrecendo em lixões emitem gás metano, que retém 28 vezes mais calor na atmosfera do que o $CO_2$.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao errado"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=500" alt="Oceano limpo" class="cartao-imagem"> 
+            <p>Os oceanos não sofrem nenhum impacto direto com as emissões de gás carbônico.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Falso</div>
+            <p>O excesso de $CO_2$ reage com a água do mar provocando a acidificação oceânica, desfazendo conchas e destruindo corais.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+      <article class="cartao correto"> 
+        <div class="cartao-interno"> 
+          <div class="cartao-frente"> 
+            <img src="https://images.unsplash.com/photo-1519003722824-192d992a6058?w=500" alt="Caminhão poluindo" class="cartao-imagem"> 
+            <p>Andar mais de bicicleta ou transporte público ajuda a diminuir o aquecimento global.</p> 
+          </div> 
+          <div class="cartao-verso"> 
+            <div class="status-tag">Verdadeiro</div>
+            <p>Trocar carros movidos a combustíveis fósseis por modais ativos ou coletivos reduz drasticamente o carbono jogado na atmosfera.</p> 
+            <div></div>
+          </div> 
+        </div> 
+      </article> 
+
+    </section> 
+  </main> 
+
+  <footer> 
+    <p>Projeto feito por [Eloá]</p> 
+  </footer>
+
+</body>
+</html>
